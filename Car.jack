@@ -1,0 +1,140 @@
+class Car {
+    field int x, y;           // Posición actual del carro
+    field int speed;          // Velocidad de movimiento
+    field int angle;          // Ángulo en la pista circular (0-360)
+    
+    constructor Car new() {
+        let x = 256;          // Centro horizontal
+        let y = 128 - 80;     // Posición inicial arriba en la pista
+        let speed = 2;
+        let angle = 270;      // Empieza arriba (270 grados)
+        return this;
+    }
+
+    method void update() {
+        // Sistema de movimiento en pista circular
+        // Las flechas cambian el ángulo del carro en la pista
+        
+        if (Keyboard.keyPressed(130)) { 
+            let angle = angle - 3;  // Izquierda - gira en sentido antihorario
+        }
+        if (Keyboard.keyPressed(132)) { 
+            let angle = angle + 3;  // Derecha - gira en sentido horario
+        }
+        if (Keyboard.keyPressed(131)) { 
+            // Arriba - acelerar (moverse más rápido)
+            do moveOnTrack();
+        }
+        if (Keyboard.keyPressed(133)) { 
+            // Abajo - frenar/reversa
+            do moveOnTrackReverse();
+        }
+        
+        // Normalizar ángulo
+        if (angle < 0) {
+            let angle = angle + 360;
+        }
+        if (angle > 360) {
+            let angle = angle - 360;
+        }
+        
+        return;
+    }
+
+    method void moveOnTrack() {
+        var int radius, dx, dy;
+        let radius = 80;  // Radio del carril en la pista
+        
+        // Calcular nueva posición basada en ángulo y radio
+        // Usamos una aproximación de seno/coseno con tabla de valores
+        do updatePositionFromAngle();
+        
+        return;
+    }
+
+    method void moveOnTrackReverse() {
+        // Movimiento reverso
+        do updatePositionFromAngle();
+        return;
+    }
+
+    method void updatePositionFromAngle() {
+        var int radius;
+        let radius = 80;
+        
+        // Convertir ángulo a posición en el círculo
+        // Como no tenemos sin/cos, usamos aproximaciones basadas en el ángulo
+        if (angle < 45) {
+            // Entre 0 y 45 grados
+            let x = 256 + radius;
+            let y = 128 - Math.divide(radius * angle, 45);
+        }
+        else {
+            if (angle < 90) {
+                // Entre 45 y 90 grados
+                let x = 256 + Math.divide(radius * (90 - angle), 45);
+                let y = 128 - radius;
+            }
+            else {
+                if (angle < 135) {
+                    // Entre 90 y 135 grados
+                    let x = 256 - Math.divide(radius * (angle - 90), 45);
+                    let y = 128 - radius;
+                }
+                else {
+                    if (angle < 180) {
+                        // Entre 135 y 180 grados
+                        let x = 256 - radius;
+                        let y = 128 - Math.divide(radius * (180 - angle), 45);
+                    }
+                    else {
+                        if (angle < 225) {
+                            // Entre 180 y 225 grados
+                            let x = 256 - radius;
+                            let y = 128 + Math.divide(radius * (angle - 180), 45);
+                        }
+                        else {
+                            if (angle < 270) {
+                                // Entre 225 y 270 grados
+                                let x = 256 - Math.divide(radius * (270 - angle), 45);
+                                let y = 128 + radius;
+                            }
+                            else {
+                                if (angle < 315) {
+                                    // Entre 270 y 315 grados
+                                    let x = 256 + Math.divide(radius * (angle - 270), 45);
+                                    let y = 128 + radius;
+                                }
+                                else {
+                                    // Entre 315 y 360 grados
+                                    let x = 256 + radius;
+                                    let y = 128 + Math.divide(radius * (360 - angle), 45);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        
+        return;
+    }
+
+    method void draw() {
+        do Screen.setColor(false);    // Blanco para el carro (false = blanco)
+        do Screen.drawCircle(x, y, 5);
+        return;
+    }
+
+    method int getX() {
+        return x;
+    }
+
+    method int getY() {
+        return y;
+    }
+    
+    method int getAngle() {
+        return angle;
+    }
+}

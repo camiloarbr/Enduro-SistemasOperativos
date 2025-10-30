@@ -1,0 +1,38 @@
+class Game {
+    field Car playerCar;
+    field Track circuit;
+
+    constructor Game new() {
+        var Car tempCar;
+        var Track tempTrack;
+        let tempCar = Car.new();
+        let tempTrack = Track.new();
+        let playerCar = tempCar;
+        let circuit = tempTrack;
+        do Screen.setColor(true);
+        do Screen.clearScreen();
+        return this;
+    }
+
+    method void start() {
+        // Loop principal del juego
+        while (true) {
+            // Actualizar input y lógica del carro
+            do playerCar.update();
+            
+            // Limpiar pantalla
+            do Screen.setColor(true);
+            do Screen.clearScreen();
+            
+            // Dibujar pista
+            do circuit.draw();
+            
+            // Dibujar carro
+            do playerCar.draw();
+            
+            // Esperar para sincronizar
+            do Sys.wait(50);
+        }
+        return;
+    }
+}

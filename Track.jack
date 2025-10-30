@@ -1,0 +1,131 @@
+class Track {
+    field int offset;       // Offset para animación de rotación
+    field int centerX;      // Centro X de la pista
+    field int centerY;      // Centro Y de la pista
+    
+    constructor Track new() {
+        let offset = 0;
+        let centerX = 256;
+        let centerY = 128;
+        return this;
+    }
+
+    method void draw() {
+        // Vista circular tipo Enduro con efecto de profundidad
+        // Usamos círculos concéntricos y líneas radiales para simular 3D
+        // Nota: true = negro, false = blanco en Screen.setColor
+        
+        // Fondo negro
+        do Screen.setColor(true);
+        do Screen.drawRectangle(0, 0, 511, 255);
+        
+        // Dibujar círculos concéntricos para simular anillo de la pista
+        // Anillo exterior (pista) - grande
+        do Screen.setColor(false);  // Blanco
+        do Screen.drawCircle(centerX, centerY, 100);
+        
+        // Anillo medio - marca el límite del carril
+        do Screen.drawCircle(centerX, centerY, 85);
+        
+        // Anillo interior (centro)
+        do Screen.setColor(true);   // Negro
+        do Screen.drawCircle(centerX, centerY, 70);
+        
+        // Líneas radiales para efecto de profundidad y movimiento
+        do Screen.setColor(false);  // Blanco
+        do drawRadialLines();
+        
+        return;
+    }
+
+    method void drawRadialLines() {
+        var int i, x1, y1, x2, y2, dx, dy;
+        let i = 0;
+        
+        // Dibujar líneas radiales para simular profundidad
+        // Usamos valores hardcodeados para las 8 direcciones cardinales
+        while (i < 8) {
+            if (i = 0) {
+                // Norte
+                let x1 = centerX;
+                let y1 = centerY - 70;
+                let x2 = centerX;
+                let y2 = centerY - 100;
+            }
+            else {
+                if (i = 1) {
+                    // Noreste
+                    let x1 = centerX + 50;
+                    let y1 = centerY - 50;
+                    let x2 = centerX + 70;
+                    let y2 = centerY - 70;
+                }
+                else {
+                    if (i = 2) {
+                        // Este
+                        let x1 = centerX + 70;
+                        let y1 = centerY;
+                        let x2 = centerX + 100;
+                        let y2 = centerY;
+                    }
+                    else {
+                        if (i = 3) {
+                            // Sureste
+                            let x1 = centerX + 50;
+                            let y1 = centerY + 50;
+                            let x2 = centerX + 70;
+                            let y2 = centerY + 70;
+                        }
+                        else {
+                            if (i = 4) {
+                                // Sur
+                                let x1 = centerX;
+                                let y1 = centerY + 70;
+                                let x2 = centerX;
+                                let y2 = centerY + 100;
+                            }
+                            else {
+                                if (i = 5) {
+                                    // Suroeste
+                                    let x1 = centerX - 50;
+                                    let y1 = centerY + 50;
+                                    let x2 = centerX - 70;
+                                    let y2 = centerY + 70;
+                                }
+                                else {
+                                    if (i = 6) {
+                                        // Oeste
+                                        let x1 = centerX - 70;
+                                        let y1 = centerY;
+                                        let x2 = centerX - 100;
+                                        let y2 = centerY;
+                                    }
+                                    else {
+                                        // Noroeste
+                                        let x1 = centerX - 50;
+                                        let y1 = centerY - 50;
+                                        let x2 = centerX - 70;
+                                        let y2 = centerY - 70;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
+            do Screen.drawLine(x1, y1, x2, y2);
+            let i = i + 1;
+        }
+        
+        return;
+    }
+
+    method int getCenterX() {
+        return centerX;
+    }
+
+    method int getCenterY() {
+        return centerY;
+    }
+}
